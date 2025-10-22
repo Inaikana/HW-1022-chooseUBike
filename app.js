@@ -10,11 +10,16 @@ botan.addEventListener("click", () => {
       return DA.json();
     })
     .then((da) => {
+      const henko = document.querySelector(".siteList"); // 要變更的ul   這個branch試試看用append() 做
       da.filter((eki) => {
         const michi = sagasu.value.trim();
         return eki.ar.includes(michi);
       }).forEach((eranda) => {
-        console.log(eranda.ar);
+        const hoshisa = `<li class="list-group-item fs-5">
+          <i class="fas fa-bicycle"></i>
+          建國北路一段17巷 (20)<br />
+          <small class="text-muted">建國北路一段17巷/八德路二段137巷口</small>
+        </li>`;
       });
     });
 });
