@@ -11,15 +11,17 @@ botan.addEventListener("click", () => {
     })
     .then((da) => {
       const henko = document.querySelector(".siteList");
-
+      henko.innerHTML = ""; //每次點擊時 先清空先前產生在這個ul裡的所有li
       da.filter((eki) => {
         const michi = sagasu.value.trim();
         return eki.ar.includes(michi);
       }).forEach((eranda) => {
         const hoshisa = `<li class="list-group-item fs-5">
           <i class="fas fa-bicycle"></i>
-          ${eranda.sna.replace("YouBike2.0_", "")} (20)<br />
-          <small class="text-muted">建國北路一段17巷/八德路二段137巷口</small>
+          ${eranda.sna.replace("YouBike2.0_", "")} (${
+          eranda.available_rent_bikes
+        })<br />
+          <small class="text-muted">${eranda.ar}</small>
           </li>`;
 
         henko.insertAdjacentHTML("beforeend", hoshisa);
