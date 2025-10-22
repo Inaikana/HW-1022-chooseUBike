@@ -18,7 +18,7 @@ botan.addEventListener("click", () => {
       }).forEach((eranda) => {
         const hoshisa = `<li class="list-group-item fs-5">
           <i class="fas fa-bicycle"></i>
-          建國北路一段17巷 (20)<br />
+          ${eranda.sna.replace("YouBike2.0_", "")} (20)<br />
           <small class="text-muted">建國北路一段17巷/八德路二段137巷口</small>
           </li>`;
 
